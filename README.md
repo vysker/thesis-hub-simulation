@@ -6,7 +6,7 @@ A master thesis simulation model
 
 In your terminal, run: `pip install -r requirements.txt`
 
-If that **doesn't** work, run: `pip install -U scikit-learn matplotlib`
+If that **doesn't** work, run: `pip install -U scikit-learn matplotlib pyyaml`
 
 ## Usage
 
