@@ -1,8 +1,8 @@
 from model import Location, Hub, Customer, Vehicle
 import model
+import visualization
 import yaml
 from sklearn.cluster import KMeans
-import matplotlib.pyplot as plot
 
 # Get simulation parameters
 sim_params = {}
@@ -52,36 +52,4 @@ for i in range(0, sim_params["hub_amount"]):
   hub = Hub(location)
   hubs.append(hub)
 
-# Create a scatter plot
-# We will have to do some data transformation to accomodate matplotlib
-
-# Get customer location x and y coordinates as separate lists,
-# i.e. one for the x-axis and one for the y-axis
-customer_locations_x = []
-customer_locations_y = []
-for i in range(0, sim_params["customer_amount"]):
-  x = customer_locations[i].x
-  y = customer_locations[i].y
-  customer_locations_x.append(x)
-  customer_locations_y.append(y)
-
-# Same thing, but now for the hubs
-hub_locations_x = []
-hub_locations_y = []
-for i in range(0, sim_params["hub_amount"]):
-  x = hubs[i].location.x
-  y = hubs[i].location.y
-  hub_locations_x.append(x)
-  hub_locations_y.append(y)
-
-# Plot the customers and hubs with separate colors and labels
-fig, ax = plot.subplots()
-plot.scatter(customer_locations_x, customer_locations_y, c="green", label="Customer")
-plot.scatter(hub_locations_x, hub_locations_y, c="orange", label="Hub")
-
-# Configure some generic plot settings
-plot.xlabel("x")
-plot.ylabel("y")
-plot.legend()
-plot.grid(True)
-plot.show()
+visualization.scatter_plot(customers, hubs)
