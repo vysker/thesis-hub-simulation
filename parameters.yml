@@ -2,4 +2,9 @@ area_size_x: 100
 area_size_y: 100
 customer_amount: 10
 hub_amount: 3
+vehicle_amount: 4
+vehicle_maximum_travel_distance: 3000
+depot_location: [0, 0]
+dummy_depot: false
+distance_unit: "m" # E.g. "m" for meters. Merely visual.
 # random_seed: 1337

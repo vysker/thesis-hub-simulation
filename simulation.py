@@ -1,9 +1,9 @@
 from model import Location, Hub, Customer, Vehicle
 import model
+import vrp
 import visualization
 import yaml
 from sklearn.cluster import KMeans
-from ortools.constraint_solver import routing_enums_pb2, pywrapcp
 
 # Get simulation parameters
 sim_params = {}
@@ -24,6 +24,8 @@ if "random_seed" in sim_params:
 # Initialize simulation data
 locations = []
 customer_locations = []
+depot_location = sim_params["depot_location"]
+depot_location = Location(depot_location[0], depot_location[1])
 hubs = []
 customers = []
 
@@ -40,8 +42,8 @@ customers = model.generate_customers_at_locations(customer_locations)
 # i.e. [[3, 4], [6, 2], [1, 6]]
 customer_locations_as_lists = []
 
-for customer_location in customer_locations:
-  as_list = customer_location.as_list()
+for location in customer_locations:
+  as_list = location.as_list()
   customer_locations_as_lists.append(as_list)
 
 kmeans = KMeans(sim_params["hub_amount"]).fit(customer_locations_as_lists)
@@ -51,5 +53,20 @@ for centroid in kmeans.cluster_centers_:
   location = Location(centroid[0], centroid[1])
   hub = Hub(location)
   hubs.append(hub)
+  
+dummy_depot = sim_params["dummy_depot"]
+num_vehicles = sim_params["vehicle_amount"]
+vehicle_max_travel_dist = sim_params["vehicle_maximum_travel_distance"]
+distance_unit = sim_params["distance_unit"]
 
-visualization.scatter_plot(customers, hubs)
+vrp.solve_vrp(
+  dummy_depot,
+  depot_location,
+  hubs,
+  customers,
+  num_vehicles,
+  vehicle_max_travel_dist,
+  distance_unit)
+
+# Visualize the state of the simulation
+# visualization.scatter_plot(customers, hubs)

@@ -1,12 +1,17 @@
 import random
 
 class Location:
+  """ Represents an x and y coordinate in an arbitray space. So, technically a vector """
+
   def __init__(self, x, y):
     self.x = x
     self.y = y
 
   def as_list(self):
     return [self.x, self.y]
+
+  def __str__(self):
+    return '<x:{}, y:{}>'.format(self.x, self.y)
 
 
 class Hub:
@@ -47,3 +52,7 @@ def get_random_location(max_x, max_y):
   x = random.randint(0, max_x)
   y = random.randint(0, max_y)
   return Location(x, y)
+
+def print_list_of_objects(list):
+  for obj in list:
+    print('{}'.format(obj))
