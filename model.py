@@ -1,4 +1,5 @@
 import random
+import yaml
 
 
 class Location:
@@ -26,19 +27,22 @@ class Customer:
     self.location = location
 
 
+def set_seed(seed):
+  random.seed(seed)
+
 def generate_customers_at_locations(locations):
   """ Creates a customer for each location. Why? Because you want to reuse locations, with changing demands. """
   idCount = 0
   result = []
 
   for location in locations:
-    id = "Customer " + str(++idCount)
+    idCount += 1
+    id = "Customer " + str(idCount)
 
     customer = Customer(id, location)
     result.append(customer)
 
   return result
-
 
 def get_random_location(max_x, max_y):
   """ Generates a location where the values of x and y are between zero and their respective max value """

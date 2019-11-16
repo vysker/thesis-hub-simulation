@@ -4,7 +4,6 @@ import yaml
 from sklearn.cluster import KMeans
 import matplotlib.pyplot as plot
 
-
 # Get simulation parameters
 sim_params = {}
 
@@ -16,8 +15,12 @@ with open("parameters.yml", "r") as stream:
     print(e)
     exit(-1)
 
+# Optionally apply a user-defined seed.
+# If set, the simulation should be deterministic, i.e. the outcome is identical.
+if "random_seed" in sim_params:
+  model.set_seed(sim_params["random_seed"])
 
-# Initialize simulation variables
+# Initialize simulation data
 locations = []
 customer_locations = []
 hubs = []
@@ -48,7 +51,6 @@ for i in range(0, sim_params["hub_amount"]):
   location = Location(centroid[0], centroid[1])
   hub = Hub(location)
   hubs.append(hub)
-
 
 # Create a scatter plot
 # We will have to do some data transformation to accomodate matplotlib

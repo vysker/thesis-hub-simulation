@@ -1,4 +1,7 @@
 Simulation
-scikit-learn==0.21.3
-matplotlib==3.1.1
-pyyaml==5.1
+numpy>=1.17.4
+scipy>=0.17.0
+scikit-learn>=0.21.3
+matplotlib>=3.1.1
+pyyaml>=5.1
+ortools>=7.4.7247
