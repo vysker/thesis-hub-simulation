@@ -3,6 +3,7 @@ import model
 import visualization
 import yaml
 from sklearn.cluster import KMeans
+from ortools.constraint_solver import routing_enums_pb2, pywrapcp
 
 # Get simulation parameters
 sim_params = {}
@@ -39,15 +40,14 @@ customers = model.generate_customers_at_locations(customer_locations)
 # i.e. [[3, 4], [6, 2], [1, 6]]
 customer_locations_as_lists = []
 
-for i in range(0, sim_params["customer_amount"]):
-  as_list = customer_locations[i].as_list()
+for customer_location in customer_locations:
+  as_list = customer_location.as_list()
   customer_locations_as_lists.append(as_list)
 
 kmeans = KMeans(sim_params["hub_amount"]).fit(customer_locations_as_lists)
 
 # Create a hub for each kmeans-centroid we just determined
-for i in range(0, sim_params["hub_amount"]):
-  centroid = kmeans.cluster_centers_[i]
+for centroid in kmeans.cluster_centers_:
   location = Location(centroid[0], centroid[1])
   hub = Hub(location)
   hubs.append(hub)

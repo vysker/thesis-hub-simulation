@@ -1,6 +1,4 @@
 import random
-import yaml
-
 
 class Location:
   def __init__(self, x, y):
