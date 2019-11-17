@@ -28,6 +28,7 @@ depot_location = sim_params["depot_location"]
 depot_location = Location(depot_location[0], depot_location[1])
 hubs = []
 customers = []
+vehicles = model.generate_vehicles(sim_params["vehicle_amount"], sim_params["vehicle_capacity"])
 
 # Generate random locations for our customers
 for i in range(0, sim_params["customer_amount"]):
@@ -35,7 +36,9 @@ for i in range(0, sim_params["customer_amount"]):
   customer_locations.append(location)
 
 # Create customer instances with the locations we just generated
-customers = model.generate_customers_at_locations(customer_locations)
+customers = model.generate_customers_at_locations(customer_locations, sim_params["customer_demand_variance"])
+
+model.print_list_of_objects(customers) # Print customers for debugging
 
 # Find kmeans-centroids for the customer locations we just generated
 # In order to do so, the KMeans needs a list of lists of coordinates,
@@ -55,7 +58,6 @@ for centroid in kmeans.cluster_centers_:
   hubs.append(hub)
   
 dummy_depot = sim_params["dummy_depot"]
-num_vehicles = sim_params["vehicle_amount"]
 vehicle_max_travel_dist = sim_params["vehicle_maximum_travel_distance"]
 distance_unit = sim_params["distance_unit"]
 
@@ -64,7 +66,7 @@ vrp.solve_vrp(
   depot_location,
   hubs,
   customers,
-  num_vehicles,
+  vehicles,
   vehicle_max_travel_dist,
   distance_unit)
 

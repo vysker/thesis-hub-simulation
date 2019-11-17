@@ -1,8 +1,10 @@
 area_size_x: 100
 area_size_y: 100
 customer_amount: 10
+customer_demand_variance: [1, 5]
 hub_amount: 3
 vehicle_amount: 4
+vehicle_capacity: 15
 vehicle_maximum_travel_distance: 3000
 depot_location: [0, 0]
 dummy_depot: false
